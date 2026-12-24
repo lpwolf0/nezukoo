@@ -133,8 +133,10 @@ Copy `.env.example` to `.env` (optional — everything has a working default):
 | `SPORTYBET_MAX_RETRIES` | `3` | Retries for GET requests (never for booking POST) |
 | `SPORTYBET_CACHE_TTL_MS` | `90000` | Fixture cache lifetime |
 | `SPORTYBET_TZ_OFFSET_MIN` | `60` | Local timezone offset (WAT) used for date filtering |
+| `GEMINI_API_KEY` | *(empty)* | Optional Gemini API key for search-grounded AI pick review; create one in Google AI Studio |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Gemini model used by the AI reviewer |
 
-`.env` is git-ignored. No credentials are required or hard-coded.
+`.env` is git-ignored. No credentials are required or hard-coded. The Gemini reviewer is optional and only runs when `GEMINI_API_KEY` is set. In this version, the bet-slip builder wires AI review into football picks. The shared reviewer also exposes `reviewBasketballLegs()` for a basketball prediction builder; the current basketball feature fetches totals and exports CSVs, but does not yet generate basketball picks/slips to review.
 
 ## 7. OpenCode configuration
 
