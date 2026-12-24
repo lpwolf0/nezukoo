@@ -10,7 +10,7 @@ const market = (marketId: string, marketName: string, outcomes: ReturnType<typeo
 
 test("builder: only the chosen pick types are requested and used", async () => {
   delete process.env.HIGHLIGHTLY_API_KEY;
-  delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.GEMINI_API_KEY;
   let asked: string[] = [];
   const fixtures = [1, 2].map((n) => ({
     eventId: `e${n}`, homeTeam: `H${n}`, awayTeam: `A${n}`, league: "L", category: "C", startTimeMs: now + 3_600_000,
