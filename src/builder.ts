@@ -49,10 +49,10 @@ export async function buildSlip(client: SportyBetClient, target: number, from: s
     .filter((p) => !(p.verified && p.verdict === "remove"))
     .map((p) => ({ ...p, odds: p.odds!, chance: p.verified && p.chance != null ? p.chance : price.get(p.key)! * 0.97 })) as Ready[];
 
-  const useAi = !!process.env.ANTHROPIC_API_KEY?.trim();
+  const useAi = !!process.env.GEMINI_API_KEY?.trim();
   const reviewed = new Set<string>();
   const rejected: { match: string; pick: string; reason: string }[] = [];
-  let aiNote = useAi ? "" : "AI check off: add ANTHROPIC_API_KEY to .env.";
+  let aiNote = useAi ? "" : "AI check off: add GEMINI_API_KEY to your environment variables.";
   let legs = bestSlip(pool, target);
   // Start no new AI round after 150s, so the request stays under the host's 300s limit.
   const aiStart = Date.now();
